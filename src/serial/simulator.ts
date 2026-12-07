@@ -32,7 +32,7 @@ export class SimLink implements Link {
 
   async write(bytes: Uint8Array): Promise<void> {
     const text = toAscii(bytes).replace(/·/g, "").trim();
-    if (/^01 01/.test([...bytes].map((b) => b.toString(16).padStart(2, "0")).join(" "))) {
+    if (/^01 0[01]/.test([...bytes].map((b) => b.toString(16).padStart(2, "0")).join(" "))) {
       this.emit([bytes[1] === 1 ? "DTR line set ON" : "DTR line set OFF"]);
       return;
     }
